@@ -1,0 +1,90 @@
+import { Briefcase, Dumbbell, Gem, GraduationCap, Heart, PiggyBank, Plane, Sprout } from 'lucide-react';
+import type { Category, CategoryId } from '../types/vision';
+
+export const CATEGORIES: Category[] = [
+  {
+    id: 'career',
+    title: 'Career & Professional Growth',
+    shortTitle: 'Career',
+    description: 'Lead, build and grow into the professional you are becoming.',
+    icon: Briefcase,
+    image: 'career-ai',
+    exampleGoal: 'Build an extraordinary career in Artificial Intelligence.',
+    exampleCaption: 'Building intelligent solutions. Creating real impact.',
+  },
+  {
+    id: 'financial',
+    title: 'Financial Freedom',
+    shortTitle: 'Finance',
+    description: 'Save with purpose, invest wisely and create lasting security.',
+    icon: PiggyBank,
+    image: 'finance-growth',
+    exampleGoal: 'Achieve financial independence.',
+    exampleCaption: 'Wealth is built one wise decision at a time.',
+  },
+  {
+    id: 'health',
+    title: 'Health & Fitness',
+    shortTitle: 'Fitness',
+    description: 'Energy, strength and habits that keep you thriving.',
+    icon: Dumbbell,
+    image: 'fitness-gym',
+    exampleGoal: 'Build a stronger, healthier and more disciplined lifestyle.',
+    exampleCaption: 'Strong body. Clear mind. Unstoppable spirit.',
+  },
+  {
+    id: 'travel',
+    title: 'Travel & Adventure',
+    shortTitle: 'Travel',
+    description: 'New horizons, bold journeys and stories worth telling.',
+    icon: Plane,
+    image: 'travel-coast',
+    exampleGoal: 'Explore new places and create unforgettable memories.',
+    exampleCaption: 'Collect moments, not things.',
+  },
+  {
+    id: 'education',
+    title: 'Education & Learning',
+    shortTitle: 'Learning',
+    description: 'Master new skills and never stop being curious.',
+    icon: GraduationCap,
+    image: 'learning-desk',
+    exampleGoal: 'Master advanced AI, system design and software architecture.',
+    exampleCaption: 'Learn deeply. Build boldly.',
+  },
+  {
+    id: 'family',
+    title: 'Family & Relationships',
+    shortTitle: 'Family',
+    description: 'Presence, love and time with the people who matter.',
+    icon: Heart,
+    image: 'family-dinner',
+    exampleGoal: 'Spend meaningful time with the people who matter.',
+    exampleCaption: 'Home is wherever we are together.',
+  },
+  {
+    id: 'personal',
+    title: 'Personal Development',
+    shortTitle: 'Growth',
+    description: 'Mindset, discipline and becoming your best self.',
+    icon: Sprout,
+    image: 'personal-freedom',
+    exampleGoal: 'Become calmer, braver and more consistent every day.',
+    exampleCaption: 'Small steps. Every day. No exceptions.',
+  },
+  {
+    id: 'lifestyle',
+    title: 'Lifestyle & Experiences',
+    shortTitle: 'Lifestyle',
+    description: 'Beautiful spaces, rich experiences and a life well lived.',
+    icon: Gem,
+    image: 'lifestyle-home',
+    exampleGoal: 'Create a home and a life that feel beautifully my own.',
+    exampleCaption: 'Live intentionally. Savor everything.',
+  },
+];
+
+export const CATEGORY_MAP = Object.fromEntries(CATEGORIES.map((c) => [c.id, c])) as Record<
+  CategoryId,
+  Category
+>;

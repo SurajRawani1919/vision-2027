@@ -1,0 +1,45 @@
+{
+  "name": "vision-2027",
+  "private": true,
+  "version": "1.0.0",
+  "description": "VISION 2027 – Your Future, Your Story. An interactive digital vision board.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview",
+    "deploy": "npm run build && gh-pages -d dist --nojekyll"
+  },
+  "dependencies": {
+    "@dnd-kit/core": "^6.3.1",
+    "@dnd-kit/utilities": "^3.2.2",
+    "@fontsource/caveat": "^6.0.1",
+    "@fontsource/cormorant-garamond": "^6.0.1",
+    "@fontsource/dm-serif-display": "^6.0.0",
+    "@fontsource/inter": "^6.0.1",
+    "@fontsource/playfair-display": "^6.0.1",
+    "@fontsource/space-grotesk": "^6.0.1",
+    "framer-motion": "^15.0.3",
+    "html-to-image": "^2.3.64",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zustand": "^5.1.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "gh-pages": "^6.3.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  },
+  "homepage": "https://surajrawani1919.github.io/vision-2027/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SurajRawani1919/vision-2027.git"
+  }
+}

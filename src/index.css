@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+/* ──────────────────────────────────────────────────────────────
+   VISION 2027 design tokens
+   Deep black, charcoal, luxury gold, warm beige.
+   ────────────────────────────────────────────────────────────── */
+@theme {
+  --color-ink: #101010;
+  --color-ink-soft: #141414;
+  --color-charcoal: #191919;
+  --color-graphite: #222222;
+  --color-smoke: #2c2c2c;
+
+  --color-gold: #d4af37;
+  --color-gold-light: #e9cd6f;
+  --color-gold-deep: #a8862a;
+
+  --color-ivory: #f5efe3;
+  --color-beige: #e8dcc6;
+  --color-sand: #b9ae99;
+  --color-stone: #8a8273;
+
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --animate-marquee: marquee 48s linear infinite;
+  --animate-drift-up: drift-up 80s linear infinite;
+  --animate-drift-down: drift-down 90s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-glow: glow 10s ease-in-out infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes drift-up {
+    from { transform: translateY(0); }
+    to { transform: translateY(-50%); }
+  }
+  @keyframes drift-down {
+    from { transform: translateY(-50%); }
+    to { transform: translateY(0); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+  }
+  @keyframes glow {
+    0%, 100% { opacity: 0.55; transform: translate(-50%, -50%) scale(1); }
+    50% { opacity: 0.85; transform: translate(-50%, -50%) scale(1.08); }
+  }
+}
+
+@layer base {
+  html {
+    background-color: var(--color-ink);
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-ink font-sans text-beige antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: rgb(212 175 55 / 0.35);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+
+  /* Leave room for the fixed navbar when jumping to a section. */
+  section[id] {
+    scroll-margin-top: 80px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Gold foil text: used for accent words in headings. */
+@utility text-gold-gradient {
+  background-image: linear-gradient(100deg, #f6e3a1 0%, #d4af37 45%, #a8862a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Hairline grid used behind the hero, like drafting paper. */
+@utility bg-grid-lines {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
